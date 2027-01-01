@@ -173,5 +173,5 @@ render();
  if(!db){try{({items={},moves={},users={}}=JSON.parse(localStorage.getItem('clove'))||{})}catch(e){}ready=true;(say(''),navigator.storage?.persist?.());return render()}
  say('جاري تحميل البيانات…');const got={};
  for(const col of['items','moves','users','suppliers','orders'])db.collection(col).onSnapshot(s=>{const o={};s.docs.forEach(d=>o[d.id]={...d.data()});if(col==='items')items=o;else if(col==='moves')moves=o;else if(col==='users')users=o;else extra[col]=o;if(col!=='users'||s.docs.length||!s.metadata?.fromCache)got[col]=1;
-  if(got.items&&got.moves&&got.users){if(!ready){ready=true;say('');render()}else refresh()}},()=>say('تعذر تحميل البيانات.'))})();
+  if(got.items&&got.moves&&got.users){if(!ready){ready=true;say('');render()}else refresh()}},e=>{say('تعذر تحميل البيانات: '+e.code+' | '+(firebase.auth().currentUser?.email||'بدون حساب'));sec.replaceChildren(h('button',{className:'go',textContent:'خروج من حساب المطعم',onclick:()=>firebase.auth().signOut().then(()=>location.reload())}))})})();
 </script></body></html>
